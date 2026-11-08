@@ -1,28 +1,47 @@
 import React from "react";
 import Link from "next/link";
 import { experience } from "@/content/experience";
+import Section from "./Section";
 
 const ExperienceSection = (): JSX.Element => {
   return (
-    <div className="mt-16 md:mt-24">
-      <h2>Experience</h2>
-
-      <div className="mt-8 flex flex-col gap-10">
+    <Section id="experience" index="01" label="Experience">
+      <ol className="border-t border-line">
         {experience.map((item) => (
-          <div key={item.company}>
-            <h3>{item.role}</h3>
-            <p className="mt-1 text-secondary">
-              {item.company} · {item.location} · {item.start} – {item.end}
+          <li
+            key={item.company}
+            className="reveal grid gap-2 border-b border-line py-8 md:grid-cols-[1fr_auto] md:gap-8"
+          >
+            <div>
+              <h3 className="text-xl font-medium leading-snug tracking-tight md:text-2xl">
+                {item.role}
+                <span className="text-secondary"> at {item.company}</span>
+              </h3>
+              <p className="mt-3 max-w-xl text-secondary">{item.impact}</p>
+            </div>
+            <p className="font-mono text-xs leading-7 text-secondary md:order-none md:text-right">
+              {item.start} to {item.end}
+              <br className="max-md:hidden" />
+              <span className="md:hidden"> · </span>
+              {item.location}
             </p>
-            <p className="mt-3">{item.impact}</p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      <Link href="/about">
-        <p className="mt-8 font-semibold text-primary">Full experience & resume</p>
+      <Link
+        href="/about"
+        className="group mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-ink"
+      >
+        Full experience and resume
+        <span
+          aria-hidden
+          className="transition-transform duration-200 ease-out hoverable:group-hover:translate-x-1"
+        >
+          →
+        </span>
       </Link>
-    </div>
+    </Section>
   );
 };
 

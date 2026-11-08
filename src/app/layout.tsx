@@ -2,14 +2,15 @@ import { type Metadata } from "next";
 import "@/app/globals.css";
 import React from "react";
 import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import Navbar from "@/components/Navbar";
 import Footer from "./(home)/Footer";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
-  title: "Pranit Patil - Full Stack Developer",
+  title: "Pranit Patil - Forward Deployed Engineer",
   description:
-    "Pranit Patil is a software engineer based in Mumbai, India, building web and mobile products with React, Next.js, and TypeScript.",
+    "Pranit Patil is a Forward Deployed Engineer in Mumbai, India, turning client business problems into shipped software with tech and AI.",
 };
 
 export default function RootLayout({
@@ -18,11 +19,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }): JSX.Element {
   return (
-    <html lang="en">
+    <html lang="en" className={GeistMono.variable}>
       <head>
         <GoogleAnalytics gaId="G-326KGTZH86" />
       </head>
-      <body className={GeistSans.className}>
+      <body className={`${GeistSans.className} bg-paper text-ink`}>
         <Navbar />
         {children}
         <Footer />

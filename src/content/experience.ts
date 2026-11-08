@@ -10,13 +10,16 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Software Developer 1",
+    role: "Forward Deployed Engineer",
     company: "Pure Billion Technologies",
     location: "Mumbai, India",
     start: "Jun 2024",
     end: "Present",
-    impact: "Building features for a traffic analysis platform used by 200,000+ people.",
+    impact:
+      "Work directly with enterprise clients to scope business problems and ship production software. Led a team of 3 engineers to deliver the Tata Motors DMS in record time.",
     bullets: [
+      "Led a team of 3 engineers to deliver the Tata Motors DMS project in record time.",
+      "Worked with the client on requirement gathering and consulted on tech features, solving business problems with tech and AI.",
       "Build features for a traffic analysis platform used by 200,000+ people.",
       "Work with cross-functional remote teams to ship critical features on schedule.",
       "Render 2 lakh+ data points on the frontend without dropping performance.",
@@ -29,7 +32,8 @@ export const experience: ExperienceItem[] = [
     location: "Remote",
     start: "Nov 2022",
     end: "Jul 2023",
-    impact: "Improved app efficiency by 70% and cut server costs 3x through backend optimization.",
+    impact:
+      "Improved app efficiency by 70% and cut server costs 3x through backend optimization.",
     bullets: [
       "Improved app efficiency by 70% by refining core algorithms.",
       "Built an access-based admin panel with clients and designers.",

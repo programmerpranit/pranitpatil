@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* tastemaker · macrostructure: Editorial Index · mood: elegant · page: home
+ * arc: hook(H1 statement) -> proof(experience ledger) -> work(numbered index + cursor preview) -> writing(index) -> close(Ft4 statement)
+ * nav: N1 (+ live Mumbai clock) · hero: H1 · footer: Ft4 · section-head: S3 sticky label column
+ * palette: seed 7 (elegant/light) + muted #6b6457 · contrast: pass (matrix in .tastemaker/style-lock.md)
+ * motion: CSS keyframes + scroll-driven animation-timeline (progressive, no GSAP: minimal site, no JS needed for reveals)
+ * critique: ShowTell 4 · Phil 4 · Hier 5 · Spec 4 · Restr 5 · Var 4 · ColorHarm 4 · MoodTone 4 · Type 4 · Spatial 4 · Pref 4 */
+
 * {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
@@ -15,11 +22,123 @@
 html {
   max-width: 100vw;
   line-height: 1.8;
-  color: #212121;
+  color: #1e1a11;
+  background: #faf7ee;
 }
 
 :root {
-  --primary: #4338ca;
+  --primary: #237c88;
+  --ink: #1e1a11;
+  --paper: #faf7ee;
+  --muted: #6b6457;
+  --line: #e0dcd4;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Paper grain. Fixed, non-interactive, barely there. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Motion ----------
+ * Everything is visible by default. Animation only runs when the
+ * user has not asked for reduced motion. No JS is needed for reveals. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* One-off on load: the word "light" sheds weight. Reason for the
+ * longer duration: it is a single typographic moment, not UI feedback. */
+@keyframes shed {
+  from {
+    font-weight: 800;
+  }
+  to {
+    font-weight: 200;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.shed {
+  font-weight: 200;
+}
+
+/* Reduced motion: keep colour and opacity feedback, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+
+  .shed {
+    animation: shed 1400ms var(--ease-out) 700ms both;
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
 }
 
 a {
@@ -64,13 +183,13 @@ button {
 
 blockquote {
   padding-left: 1rem;
-  border-left: 1px solid #4338ca;
+  border-left: 1px solid var(--primary);
   font-style: italic;
 }
 
 .ProseMirror blockquote {
   padding-left: 1rem;
-  border-left: 2px solid #4338ca;
+  border-left: 2px solid var(--primary);
   font-style: italic;
 }
 .max-lines-2 {
@@ -204,7 +323,6 @@ pre::-webkit-scrollbar {
   p {
     font-size: 15px;
     line-height: 1.75;
-    letter-spacing: 1px;
   }
 
   pre {

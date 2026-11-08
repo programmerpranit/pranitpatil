@@ -4,19 +4,25 @@ import { experience } from "@/content/experience";
 const About = (): JSX.Element => {
   return (
     <>
-      <div className="m-auto max-w-6xl p-5">
-        <h2 className="my-5">About Me</h2>
+      <div className="mx-auto max-w-3xl px-5 pb-10 pt-16 md:px-8">
+        <h1 className="text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[64px]">
+          About
+        </h1>
 
-        <a href="/resume-pranit-patil.pdf" download>
-          <button className="bg-primary">My Resume</button>
+        <a
+          href="/resume-pranit-patil.pdf"
+          download
+          className="mb-10 mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2 text-[15px] font-medium !text-paper transition-opacity duration-200 hover:opacity-80"
+        >
+          Download resume <span aria-hidden>↓</span>
         </a>
-        <br />
-        <br />
 
         <p>
-          I&apos;m a software engineer based in Mumbai, India, working mostly
-          with React and Next.js. I care about performance, accessibility,
-          and shipping features that hold up at scale.
+          I&apos;m a Forward Deployed Engineer based in Mumbai, India. I work
+          directly with clients to understand how their business runs, scope the
+          problems worth solving, and ship production software that solves them,
+          using AI where it earns its place. My background is full stack: React,
+          Next.js, Node, and the databases behind them.
         </p>
 
         <h3 className="mb-4 mt-12">Experience</h3>
@@ -24,7 +30,7 @@ const About = (): JSX.Element => {
         {experience.map((item) => (
           <div key={item.company} className="mb-8">
             <h4 className="mb-1">
-              {item.role} — {item.company}
+              {item.role} at {item.company}
             </h4>
             <p className="mb-3 text-secondary">
               {item.location} · {item.start} – {item.end}
@@ -40,12 +46,12 @@ const About = (): JSX.Element => {
         <h3 className="mb-4 mt-12">Freelance</h3>
 
         <div className="mb-8">
-          <h4 className="mb-1">Eyetech — ECG Training with Eye Tracking</h4>
+          <h4 className="mb-1">Eyetech: ECG Training with Eye Tracking</h4>
           <p className="mb-3 text-secondary">Aug 2023 – May 2024</p>
           <ul className="list-disc space-y-1 pl-5">
             <li>
-              Built a web app for eye tracking and heat-map generation for
-              ECG training.
+              Built a web app for eye tracking and heat-map generation for ECG
+              training.
             </li>
             <li>Implemented gaze tracking on HTML Canvas.</li>
             <li>
@@ -61,8 +67,7 @@ const About = (): JSX.Element => {
         <h3 className="mb-4 mt-12">Education</h3>
         <div className="mb-8">
           <h4 className="mb-1">
-            Bachelor of Computer Engineering — A.C. Patil College of
-            Engineering
+            Bachelor of Computer Engineering, A.C. Patil College of Engineering
           </h4>
           <p className="text-secondary">
             Kharghar, Navi Mumbai · 2020 – 2024 · CGPA 7.98

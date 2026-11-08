@@ -4,13 +4,13 @@ import React from "react";
 export default function TalkCard(): JSX.Element {
   return (
     <>
-      <div className="m-auto my-8 flex max-w-6xl flex-col gap-5 md:flex-row">
+      <div className="mx-auto my-10 flex max-w-5xl flex-col gap-8 px-5 md:flex-row md:px-8">
         <div className="md:w-2/5">
           <Image
             src={"/talks/webdev101.jpg"}
             height={200}
             width={600}
-            alt=""
+            alt="Web Development 101 workshop at A. C. Patil College of Engineering"
             className="max-h-72 rounded-lg object-cover object-center"
           />
         </div>
@@ -26,11 +26,9 @@ export default function TalkCard(): JSX.Element {
             I organized and presented an engaging web development workshop at
             ACPCE, where participants explored the art of building functional
             websites. We covered important topics like HTML, CSS and JavaScript
-            equipping attendees with valuable skills to excel in this field.
-            Through interactive exercises, live demonstrations, and engaging
-            discussions, the workshop created a collaborative learning
-            environment that sparked creativity and empowered participants to
-            unleash their full potential in web development.
+            equipping attendees with valuable skills to excel in this field. The
+            session mixed live demonstrations, hands-on exercises, and
+            discussion.
           </p>
         </div>
       </div>

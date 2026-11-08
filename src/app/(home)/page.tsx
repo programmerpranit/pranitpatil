@@ -1,18 +1,20 @@
 import React from "react";
-import WorkSection from "./WorkSection";
+import Hero from "./Hero";
 import ExperienceSection from "./ExperienceSection";
+import WorkIndex from "./WorkIndex";
+import WritingSection from "./WritingSection";
+import Section from "./Section";
 
 const Page = (): JSX.Element => {
   return (
-    <div className="m-auto max-w-6xl p-5">
-      <h1 className="m-auto mt-10 text-center text-[38px] leading-normal md:mt-16 md:max-w-3xl md:text-[55px] md:leading-relaxed">
-        Hey, I&lsquo;m a{" "}
-        <span className="text-primary"> Fullstack Developer </span> from Mumbai
-      </h1>
-
+    <main className="mx-auto max-w-5xl px-5 md:px-8">
+      <Hero />
       <ExperienceSection />
-      <WorkSection />
-    </div>
+      <Section id="work" index="02" label="Selected work">
+        <WorkIndex />
+      </Section>
+      <WritingSection />
+    </main>
   );
 };
 
