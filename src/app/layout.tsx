@@ -4,6 +4,7 @@ import React from "react";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Navbar from "@/components/Navbar";
+import RevealObserver from "@/components/RevealObserver";
 import Footer from "./(home)/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -24,9 +25,11 @@ export default function RootLayout({
         <GoogleAnalytics gaId="G-326KGTZH86" />
       </head>
       <body className={`${GeistSans.className} bg-paper text-ink`}>
+        <div aria-hidden className="scroll-progress" />
         <Navbar />
         {children}
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

@@ -329,3 +329,238 @@ pre::-webkit-scrollbar {
     overflow-x: scroll;
   }
 }
+
+/* ---------- Motion, round two ----------
+ * Hero motion graphic, scroll-linked effects, project cover loops and a
+ * JS fallback for reveals in browsers without scroll-driven animations.
+ * Same rule as above: everything is visible by default, motion only runs
+ * when reduced motion is not requested. */
+
+/* The hero canvas fades out towards the copy so the headline stays crisp. */
+.hero-field-wrap {
+  -webkit-mask-image: radial-gradient(
+    ellipse 95% 70% at 72% 48%,
+    rgba(0, 0, 0, 0.55) 15%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 95% 70% at 72% 48%,
+    rgba(0, 0, 0, 0.55) 15%,
+    transparent 72%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-field-wrap {
+    -webkit-mask-image: radial-gradient(
+      ellipse 62% 78% at 80% 52%,
+      #000 25%,
+      transparent 74%
+    );
+    mask-image: radial-gradient(
+      ellipse 62% 78% at 80% 52%,
+      #000 25%,
+      transparent 74%
+    );
+  }
+}
+
+/* Thin reading-progress line at the top of the page. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  display: none;
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-out {
+  to {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cv-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes cv-reel {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  16%,
+  28% {
+    transform: translateY(-34px);
+  }
+  32%,
+  44% {
+    transform: translateY(-68px);
+  }
+  48%,
+  60% {
+    transform: translateY(-102px);
+  }
+  64%,
+  76% {
+    transform: translateY(-136px);
+  }
+  80%,
+  92% {
+    transform: translateY(-170px);
+  }
+  96%,
+  100% {
+    transform: translateY(-204px);
+  }
+}
+
+@keyframes cv-compact {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes cv-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes cv-flicker {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.cv-bar,
+.cv-layer {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.cv-line {
+  stroke-dasharray: 1;
+}
+
+/* Capacity chart bars on the 1 GB Server Test write-up. */
+.cap-bar {
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-field {
+    animation: field-in 1600ms var(--ease-out) 300ms both;
+  }
+
+  .cv-bar {
+    animation: cv-grow 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .cv-reel {
+    animation: cv-reel 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .cv-layer {
+    animation: cv-compact 3.2s var(--ease-out) infinite;
+    animation-delay: calc(var(--i, 0) * 160ms);
+  }
+
+  .cv-line {
+    animation: cv-draw 4s var(--ease-out) infinite;
+  }
+
+  .cv-id:nth-child(odd) {
+    animation: cv-flicker 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 300ms);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-field-wrap {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+
+    .scroll-progress {
+      display: block;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .cap-bar {
+      animation: bar-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+
+  /* No scroll-driven animations (Safari, Firefox): RevealObserver adds
+   * .io-reveal to <html> and .in to each element as it enters the viewport. */
+  @supports not (animation-timeline: view()) {
+    .io-reveal .reveal {
+      transition:
+        opacity 700ms var(--ease-out),
+        transform 700ms var(--ease-out);
+    }
+
+    .io-reveal .reveal:not(.in) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .io-reveal .cap-bar {
+      transition: transform 1100ms var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 60ms);
+    }
+
+    .io-reveal .reveal:not(.in) .cap-bar {
+      transform: scaleX(0);
+    }
+  }
+}

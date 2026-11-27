@@ -3,19 +3,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import ProjectCover from "@/components/ProjectCover";
+import { projects, type CoverMotif } from "@/content/projects";
 
 interface WorkItem {
   title: string;
   desc: string;
-  kind: "Case study" | "Website";
+  kind: string;
   href: string;
-  image: string;
+  image?: string;
+  motif?: CoverMotif;
 }
 
-const work: WorkItem[] = [
+// Recent projects first (with write-ups at /work/<slug>), then the earlier
+// case studies. The old static brochure sites were removed in Nov 2026.
+const recent: WorkItem[] = projects.map((p) => ({
+  title: p.title,
+  desc: p.desc,
+  kind: p.kind,
+  href: `/work/${p.slug}`,
+  motif: p.motif,
+}));
+
+const earlier: WorkItem[] = [
   {
     title: "Blu Water Resort",
-    desc: "Booking website for a resort",
+    desc: "Resort booking site with real-time booking and payments",
     kind: "Case study",
     href: "/work/bluwaterresort",
     image: "/work/blu/bluwaterresort.png",
@@ -34,42 +47,28 @@ const work: WorkItem[] = [
     href: "/work/doublestar",
     image: "/work/doublestar/doublestar.png",
   },
-  {
-    title: "Malshej Agro Resort",
-    desc: "Resort website",
-    kind: "Website",
-    href: "https://www.malshejagro.com/",
-    image: "/work/UI/malshej-web.jpg",
-  },
-  {
-    title: "Air-O-Sea International",
-    desc: "Company website",
-    kind: "Website",
-    href: "https://airoseainternational.com",
-    image: "/work/UI/air-o-sea.jpg",
-  },
-  {
-    title: "Darban Resort",
-    desc: "Resort website",
-    kind: "Website",
-    href: "https://www.darbanresort.com/",
-    image: "/work/UI/darban.png",
-  },
-  {
-    title: "SKG Steeltech",
-    desc: "Company website",
-    kind: "Website",
-    href: "https://skgsteeltech.com/",
-    image: "/work/UI/skg.jpg",
-  },
-  {
-    title: "Squirrel Resort",
-    desc: "Resort website",
-    kind: "Website",
-    href: "https://www.squirrelresort.com/",
-    image: "/work/UI/squirrel.png",
-  },
 ];
+
+const work: WorkItem[] = [...recent, ...earlier];
+
+const Thumb = ({
+  item,
+  sizes,
+}: {
+  item: WorkItem;
+  sizes: string;
+}): JSX.Element =>
+  item.motif !== undefined ? (
+    <ProjectCover motif={item.motif} />
+  ) : (
+    <Image
+      src={item.image ?? ""}
+      alt=""
+      fill
+      sizes={sizes}
+      className="object-cover"
+    />
+  );
 
 const PREVIEW_W = 360;
 const PREVIEW_H = 214;
@@ -82,7 +81,6 @@ const RowInner = ({
   item: WorkItem;
   index: number;
 }): JSX.Element => {
-  const external = item.kind === "Website";
   return (
     <>
       <span className="font-mono text-xs leading-8 text-secondary">
@@ -98,13 +96,7 @@ const RowInner = ({
       </span>
       {/* Touch devices: no hover, so show the thumbnail inline. */}
       <span className="relative block aspect-[16/10] w-24 overflow-hidden rounded-md bg-surface hoverable:hidden sm:w-32">
-        <Image
-          src={item.image}
-          alt=""
-          fill
-          sizes="128px"
-          className="object-cover"
-        />
+        <Thumb item={item} sizes="128px" />
       </span>
       <span className="hidden items-center gap-3 text-sm text-secondary hoverable:flex">
         <span className="font-mono text-xs">{item.kind}</span>
@@ -112,7 +104,7 @@ const RowInner = ({
           aria-hidden
           className="inline-block text-ink transition-transform duration-300 ease-out hoverable:group-hover/row:translate-x-1"
         >
-          {external ? "↗" : "→"}
+          →
         </span>
       </span>
     </>
@@ -227,20 +219,18 @@ const WorkIndex = (): JSX.Element => {
         onPointerLeave={hide}
       >
         {work.map((item, i) => (
-          <li key={item.title} className="reveal border-b border-line">
-            {item.kind === "Website" ? (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className={rowClass}
-                onPointerEnter={onRowEnter(i)}
-                onFocus={onRowFocus(i)}
-                onBlur={hide}
+          <React.Fragment key={item.title}>
+            {i === recent.length && (
+              <li className="reveal pb-3 pt-12 font-mono text-xs uppercase tracking-[0.14em] text-secondary"
               >
-                <RowInner item={item} index={i} />
-              </a>
-            ) : (
+                Earlier case studies
+              </li>
+            )}
+            <li
+              className={`reveal border-b border-line ${
+                i === recent.length ? "border-t" : ""
+              }`}
+            >
               <Link
                 href={item.href}
                 className={rowClass}
@@ -250,8 +240,8 @@ const WorkIndex = (): JSX.Element => {
               >
                 <RowInner item={item} index={i} />
               </Link>
-            )}
-          </li>
+            </li>
+          </React.Fragment>
         ))}
       </ul>
 
@@ -268,16 +258,14 @@ const WorkIndex = (): JSX.Element => {
           }`}
         >
           {work.map((item, i) => (
-            <Image
-              key={item.image}
-              src={item.image}
-              alt=""
-              fill
-              sizes={`${PREVIEW_W}px`}
-              className={`object-cover transition-opacity duration-200 ${
+            <div
+              key={item.title}
+              className={`absolute inset-0 transition-opacity duration-200 ${
                 active === i ? "opacity-100" : "opacity-0"
               }`}
-            />
+            >
+              <Thumb item={item} sizes={`${PREVIEW_W}px`} />
+            </div>
           ))}
         </div>
       </div>

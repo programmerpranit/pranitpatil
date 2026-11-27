@@ -81,6 +81,19 @@ If something references a route or import that no longer exists, it's fallout of
 
 No login, no admin UI, no database, no image upload endpoint. Removing a post is deleting its file and its `index.ts` entry.
 
+## Projects and write-ups
+
+`src/content/projects.ts` holds the recent projects shown first in the homepage work list. Each entry also gets a write-up page at `/work/<slug>` (`src/app/work/[slug]/page.tsx`, statically generated). Projects have no screenshots; `src/components/ProjectCover.tsx` draws an SVG cover from the entry's `motif`. Only write what the project's repo shows; don't add metrics it doesn't.
+
+The older case studies (Blu Water Resort, Lucky Numbers, Double Star) are hand-written pages under `src/app/work/<name>/` and listed in `earlier` in `src/app/(home)/WorkIndex.tsx`. The static brochure sites that used to be in that list were removed in Nov 2026.
+
+## Motion
+
+- Load-in: `.rise` keyframes, staggered with the `--i` custom property.
+- Scroll: `.reveal` uses CSS scroll-driven animations where supported; `src/components/RevealObserver.tsx` is the IntersectionObserver fallback for other browsers.
+- Hero: `src/app/(home)/HeroField.tsx`, one canvas, paused off screen and in hidden tabs, a still frame under reduced motion.
+- Everything is visible by default and every animation sits behind `prefers-reduced-motion: no-preference`. Keep it that way.
+
 ## Gotchas
 
 - `next.config.js` sets `typescript.ignoreBuildErrors: true` and `eslint.ignoreDuringBuilds: true`. **`next build` will not catch type errors.** Run `npx tsc --noEmit` as a manual gate before trusting a build.

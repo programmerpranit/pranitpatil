@@ -1,4 +1,5 @@
 import React from "react";
+import HeroField from "./HeroField";
 
 // Feeds the --i custom property that offsets each .rise animation.
 const stagger = (i: number): React.CSSProperties => {
@@ -8,7 +9,12 @@ const stagger = (i: number): React.CSSProperties => {
 
 const Hero = (): JSX.Element => {
   return (
-    <section className="pt-10 md:pt-[9vh]">
+    <section className="relative isolate pb-4 pt-10 md:pt-[9vh]">
+      {/* Motion graphic. Bleeds to the page gutters and fades out under the
+          copy (see .hero-field-wrap in globals.css). */}
+      <div className="hero-field-wrap absolute -inset-x-5 -top-24 bottom-0 -z-10 md:-inset-x-8">
+        <HeroField />
+      </div>
       <p
         className="rise mb-5 font-mono text-xs uppercase tracking-[0.14em] text-secondary md:mb-6"
         style={stagger(0)}
