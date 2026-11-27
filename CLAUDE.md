@@ -91,7 +91,7 @@ The older case studies (Blu Water Resort, Lucky Numbers, Double Star) are hand-w
 
 - Load-in: `.rise` keyframes, staggered with the `--i` custom property.
 - Scroll: `.reveal` uses CSS scroll-driven animations where supported; `src/components/RevealObserver.tsx` is the IntersectionObserver fallback for other browsers.
-- Hero: `src/app/(home)/HeroField.tsx`, one canvas, paused off screen and in hidden tabs, a still frame under reduced motion.
+- Hero: `src/app/(home)/HeroStage.tsx`. Problem slabs drop into a pile, then flip into the shipped fix and float into a list. Pure CSS transitions and keyframes (`.stage-*` in globals.css), positions computed in the component as fractions of a square stage, font sized in `cqw`. Server render is the finished list; reduced motion shows it still and the button toggles states instantly. The headline word "heavy" uses `.thud`.
 - Everything is visible by default and every animation sits behind `prefers-reduced-motion: no-preference`. Keep it that way.
 
 ## Gotchas
