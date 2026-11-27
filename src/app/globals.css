@@ -539,9 +539,15 @@ pre::-webkit-scrollbar {
   font-size: 13px;
 }
 
+/* cqw resolves against the nearest container ancestor, which for the
+ * stage's own children is the stage itself. */
 @supports (font-size: 1cqw) {
-  .hero-stage {
+  .stage-block {
     font-size: 3.1cqw;
+  }
+
+  .stage-label {
+    font-size: 2.2cqw;
   }
 }
 
@@ -550,7 +556,7 @@ pre::-webkit-scrollbar {
   left: 4%;
   top: 3.6%;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.72em;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #6b6457;
