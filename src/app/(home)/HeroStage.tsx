@@ -102,13 +102,34 @@ const HeroStage = (): JSX.Element => {
     }
   }, []);
 
+  const stageRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     reduced.current = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    setReady(true);
-    if (!reduced.current) drop();
-    return clear;
+    const stage = stageRef.current;
+    if (reduced.current || stage === null || !("IntersectionObserver" in window)) {
+      setReady(true);
+      if (!reduced.current) drop();
+      return clear;
+    }
+    // Play the first drop when the stage is actually on screen (on phones
+    // it sits below the copy).
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setReady(true);
+        drop();
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(stage);
+    return () => {
+      io.disconnect();
+      clear();
+    };
   }, [drop]);
 
   const ship = (): void => {
@@ -122,6 +143,7 @@ const HeroStage = (): JSX.Element => {
   return (
     <div className="relative">
       <div
+        ref={stageRef}
         className={`hero-stage relative aspect-square w-full ${
           ready ? "is-ready" : ""
         } ${shipped ? "is-shipped" : "is-pile"}`}
