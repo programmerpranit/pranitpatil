@@ -48,6 +48,8 @@ interface Placed extends Pair {
 const width = (text: string, extra = 0): number =>
   (text.length * CHAR + PAD + extra) * 1.06;
 
+const DONE_W = Math.max(...PAIRS.map((p) => width(p.solution, ICON))) + 0.06;
+
 const LAYOUT: Placed[] = (() => {
   // Widest problem at the bottom, like a real pile.
   const byWidth = PAIRS.map((p, key) => ({ ...p, key })).sort(
@@ -64,11 +66,8 @@ const LAYOUT: Placed[] = (() => {
       ...p,
       level,
       pile: { x, y: 0.955 - (level + 1) * (H - 0.002), w, r: ROT[level] },
-      done: {
-        x: 0.04 + slot * 0.012,
-        y: 0.115 + slot * (H + GAP),
-        w: width(p.solution, ICON),
-      },
+      // Shipped: one neat, centred column of equal-width cards.
+      done: { x: (1 - DONE_W) / 2, y: 0.115 + slot * (H + GAP), w: DONE_W },
     };
   });
 })();
