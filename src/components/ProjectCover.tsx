@@ -257,7 +257,7 @@ const ProjectCover = ({
       {label !== undefined && (
         <text
           x={16}
-          y={188}
+          y={178}
           fontFamily="ui-monospace, monospace"
           fontSize="9"
           letterSpacing="1.2"
