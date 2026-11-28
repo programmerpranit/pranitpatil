@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import { blogs } from "@/content/blogs";
+import { notes } from "@/content/notes";
 import Section from "./Section";
 
 interface Entry {
@@ -17,6 +18,12 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
 });
 
 const entries: Entry[] = [
+  ...notes.map((n) => ({
+    date: n.createdAt,
+    title: n.title,
+    tag: "Note",
+    href: `/notes/${n.slug}`,
+  })),
   ...blogs.map((b) => ({
     date: b.createdAt,
     title: b.title,
@@ -34,7 +41,7 @@ const entries: Entry[] = [
 
 const WritingSection = (): JSX.Element => {
   return (
-    <Section id="writing" index="03" label="Writing & talks">
+    <Section id="writing" index="03" label="Notes, writing & talks">
       <ul className="border-t border-line">
         {entries.map((e) => (
           <li key={e.href} className="reveal border-b border-line">
@@ -53,6 +60,18 @@ const WritingSection = (): JSX.Element => {
           </li>
         ))}
       </ul>
+      <Link
+        href="/notes"
+        className="reveal group mt-8 inline-flex items-center gap-2 font-medium text-ink"
+      >
+        All notes
+        <span
+          aria-hidden
+          className="transition-transform duration-200 ease-out hoverable:group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </Link>
     </Section>
   );
 };

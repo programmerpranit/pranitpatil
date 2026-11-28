@@ -87,6 +87,14 @@ No login, no admin UI, no database, no image upload endpoint. Removing a post is
 
 The older case studies (Blu Water Resort, Lucky Numbers, Double Star) are hand-written pages under `src/app/work/<name>/` and listed in `earlier` in `src/app/(home)/WorkIndex.tsx`. The static brochure sites that used to be in that list were removed in Nov 2026.
 
+## Notes
+
+`/notes` lists illustrated write-ups; each lives at `/notes/<slug>` (`src/app/notes/`). One file per note in `src/content/notes/<slug>.tsx`: it `export default`s a `Note` (`src/content/notes/types.ts`) with its metadata and a `Body` component. `src/content/notes/index.ts` lists them, newest `updatedAt` first. Notes also appear in the homepage "Notes, writing & talks" list.
+
+Write the body with the building blocks in `src/components/notes/kit.tsx`: `H2`, `P`, `Ul`, `Code`, `Callout` for prose, and `Figure` around a diagram built from `Flow`, `Lane`, `Box`, `Bars` or `Split` (or a small bespoke HTML/SVG component in the note file). Diagrams are HTML/CSS in the site palette so they reflow on a phone; keep labels short.
+
+Adding a note: create the file, add it to `index.ts`, `yarn build`. Updating one: edit it and bump `updatedAt`. As with projects, only state what the repo or Pranit's own notes support; mark study notes with `status`.
+
 ## Motion
 
 - Load-in: `.rise` keyframes, staggered with the `--i` custom property.

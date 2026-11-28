@@ -7,6 +7,11 @@ import LocalTime from "./LocalTime";
 
 const links = [
   {
+    href: "/notes",
+    label: "Notes",
+    match: (p: string): boolean => p.startsWith("/notes"),
+  },
+  {
     href: "/about",
     label: "About",
     match: (p: string): boolean => p === "/about",
