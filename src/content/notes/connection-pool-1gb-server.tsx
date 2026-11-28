@@ -57,8 +57,8 @@ const Body = (): JSX.Element => (
       Opening a Postgres connection is real work. There is a TCP handshake,
       Postgres starts a new backend process for the session, and SCRAM
       authentication runs a deliberately slow password hash. On a machine with
-      one CPU, all of that competes with the queries themselves. The CPU sat at
-      98% while doing mostly setup.
+      one CPU, all of that competes with the queries themselves. The CPU sat at 98% for the
+      whole run.
     </P>
 
     <H2>What a pool changes</H2>
