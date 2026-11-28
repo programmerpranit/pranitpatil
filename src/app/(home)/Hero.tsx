@@ -15,14 +15,14 @@ const Hero = (): JSX.Element => {
           className="rise mb-5 font-mono text-xs uppercase tracking-[0.14em] text-secondary md:mb-6"
           style={stagger(0)}
         >
-          Forward Deployed Engineer · Mumbai
+          Software Engineer · Forward Deployed · Mumbai
         </p>
         <h1 className="text-[clamp(2.6rem,min(5.6vw,10vh),4.4rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
           <span className="rise inline-block" style={stagger(1)}>
-            Bring
+            I
           </span>{" "}
           <span className="rise inline-block" style={stagger(2)}>
-            me
+            own
           </span>{" "}
           <span className="rise inline-block" style={stagger(3)}>
             the
@@ -38,10 +38,10 @@ const Hero = (): JSX.Element => {
           className="rise mt-7 max-w-xl text-lg leading-relaxed text-secondary md:mt-8"
           style={stagger(7)}
         >
-          I sit with your team, find what&apos;s actually slowing the business
-          down, and ship software that takes the weight off. Engineer,
-          consultant and product manager, from the first workshop to
-          production.
+          Software engineer with 3+ years shipping production systems, the
+          last 2 embedded with enterprise clients like Tata Motors. I take a
+          problem from the first requirements call to production, lead small
+          teams that ship ahead of plan, and use AI where it makes us faster.
         </p>
 
         <div

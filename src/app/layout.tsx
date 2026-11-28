@@ -9,9 +9,9 @@ import Footer from "./(home)/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
-  title: "Pranit Patil - Forward Deployed Engineer",
+  title: "Pranit Patil - Software Engineer",
   description:
-    "Pranit Patil is a Forward Deployed Engineer in Mumbai, India, turning client business problems into shipped software with tech and AI.",
+    "Pranit Patil is a software engineer in Mumbai with 3+ years shipping production systems, the last 2 embedded with enterprise clients like Tata Motors. Full stack, systems work and applied AI.",
 };
 
 export default function RootLayout({

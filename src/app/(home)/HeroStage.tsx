@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // The hero's motion piece, told in two beats:
-//   1. Heavy: business problems drop in as dark slabs and pile into a tower.
+//   1. Heavy: engineering problems drop in as dark slabs and pile into a tower.
 //   2. Light: a teal scan passes, each slab flips over into the software that
 //      replaced it, and the cards rise into a tidy list that floats.
 // It plays once on load and can be replayed. Under reduced motion the
@@ -18,15 +18,16 @@ interface Pair {
   solution: string;
 }
 
-// Illustrative, not client quotes: the kinds of problems an FDE gets handed.
+// Real problems from my work and projects (resume, /about and /work back
+// each one), so the hero shows evidence rather than a services pitch.
 const PAIRS: Pair[] = [
-  { problem: "Data scattered across spreadsheets", solution: "Single source of truth" },
-  { problem: "Reports rebuilt by hand every week", solution: "Live dashboard" },
-  { problem: "Approvals lost in email threads", solution: "One-click approval flow" },
-  { problem: "Three systems that don't talk", solution: "One integration layer" },
-  { problem: "Field team working off WhatsApp", solution: "Mobile app for the field" },
-  { problem: "Documents checked line by line", solution: "AI-assisted review" },
-  { problem: "A page that takes ages to load", solution: "Fast, accessible UI" },
+  { problem: "Inefficient polling strategy", solution: "3x lower server costs" },
+  { problem: "200K+ data points to render", solution: "Smooth, virtualised list" },
+  { problem: "Tight 3-month delivery plan", solution: "Phase 1 in 2.5 months" },
+  { problem: "No connection pool on a $6 box", solution: "45x the users, same server" },
+  { problem: "Questions stuck waiting on SQL", solution: "Plain-English analytics" },
+  { problem: "Gaze data at 100+ points a second", solution: "30% faster heat maps" },
+  { problem: "Failing accessibility checks", solution: "axe issues resolved" },
 ];
 
 const FONT = 0.031; // font size as a fraction of stage width

@@ -22,7 +22,7 @@ const Footer = (): JSX.Element => {
           Contact
         </p>
         <p className="mt-6 max-w-3xl text-[34px] font-medium leading-[1.1] tracking-tight md:text-[56px]">
-          Have a business problem that needs shipping? Write to me.
+          Building a team that ships hard things? Let&apos;s talk.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -37,6 +37,22 @@ const Footer = (): JSX.Element => {
             />
           </a>
           <CopyEmail email={EMAIL} />
+          <a
+            href="/resume-pranit-patil.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[15px] text-secondary transition-colors duration-200 hover:text-ink"
+          >
+            Resume <span aria-hidden>↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/pranitcodes/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[15px] text-secondary transition-colors duration-200 hover:text-ink"
+          >
+            LinkedIn <span aria-hidden>↗</span>
+          </a>
         </div>
       </div>
 

@@ -8,22 +8,24 @@ export interface ExperienceItem {
   bullets: string[];
 }
 
+// Every line here is backed by Pranit's current resume (Nov 2026).
 export const experience: ExperienceItem[] = [
   {
-    role: "Forward Deployed Engineer",
+    role: "Software Engineer (client-facing)",
     company: "Pure Billion Technologies",
     location: "Mumbai, India",
     start: "Jun 2024",
     end: "Present",
     impact:
-      "Work directly with enterprise clients to scope business problems and ship production software. Led a team of 3 engineers to deliver the Tata Motors DMS in record time.",
+      "Embedded with enterprise clients including Tata Motors. I gather requirements with stakeholders, design the solution end to end and lead the team that ships it. Delivered phase 1 of the Tata Motors DMS in 2.5 months against a 3-month plan.",
     bullets: [
-      "Led a team of 3 engineers to deliver the Tata Motors DMS project in record time.",
-      "Worked with the client on requirement gathering and consulted on tech features, solving business problems with tech and AI.",
-      "Build features for a traffic analysis platform used by 200,000+ people.",
+      "Led 3 engineers on the Tata Motors Dismantling Management System (FastAPI, Flutter web and mobile) and shipped phase 1 in 2.5 months against a 3-month plan, using AI-assisted development.",
+      "Gathered requirements with Tata Motors stakeholders and designed the system end to end.",
+      "Work on Tata Motors' RE.WI.RE sourcing platform and lead-generation site.",
+      "Built and presented 4 to 5 proofs of concept for clients with LLMs, agents, RAG and MCP.",
+      "Rendered 200K+ data points smoothly with list virtualisation on a traffic analysis platform used by 200,000+ people, and resolved its axe accessibility issues.",
+      "Mapped a client's requirements and delivered their e-commerce website and CMS end to end.",
       "Work with cross-functional remote teams to ship critical features on schedule.",
-      "Render 2 lakh+ data points on the frontend without dropping performance.",
-      "Raised the app's accessibility score by 60%.",
     ],
   },
   {
@@ -33,12 +35,11 @@ export const experience: ExperienceItem[] = [
     start: "Nov 2022",
     end: "Jul 2023",
     impact:
-      "Improved app efficiency by 70% and cut server costs 3x through backend optimization.",
+      "Replaced an inefficient polling strategy and redesigned client-side data flow, cutting server costs 3x and response times by 50%.",
     bullets: [
-      "Improved app efficiency by 70% by refining core algorithms.",
-      "Built an access-based admin panel with clients and designers.",
-      "Cut server costs 3x and response times by 50% through backend optimization.",
-      "Managed a team of 4 interns and their feature deliveries.",
+      "Replaced an inefficient polling strategy and redesigned client-side data fetching, cutting server costs 3x and response times by 50%, with a 70% gain in app efficiency.",
+      "Built role-based access control for an admin panel, scoped directly with clients and designers.",
+      "Mentored and managed 4 interns through code reviews and on-time delivery.",
     ],
   },
 ];
