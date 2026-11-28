@@ -119,8 +119,8 @@ const Arrow = ({ label }: { label?: string }): JSX.Element => (
     aria-hidden
     className="flex shrink-0 items-center justify-center gap-2 py-1 font-mono text-[11px] text-secondary md:flex-col md:gap-0 md:px-1 md:py-0"
   >
-    <span className="text-primary md:hidden">↓</span>
-    <span className="hidden text-primary md:inline">→</span>
+    <span className="text-base text-primary md:hidden">↓</span>
+    <span className="hidden text-base text-primary md:inline">→</span>
     {label !== undefined && <span>{label}</span>}
   </div>
 );

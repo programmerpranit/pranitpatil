@@ -20,7 +20,7 @@ const SSTables = (): JSX.Element => (
       <Box
         key={name}
         title={name}
-        sub={i === 0 ? "newest" : i === 3 ? "oldest" : undefined}
+        sub={`${i + 3}${i === 0 ? " · newest" : i === 3 ? " · oldest" : ""}`}
         tone="muted"
         className="min-w-[6.5rem] flex-1"
       />
@@ -154,13 +154,13 @@ const Body = (): JSX.Element => (
     </P>
     <Figure
       n={3}
-      caption="A GET checks memory first, then each SSTable from newest to oldest. The first version found is the answer."
+      caption="A GET looks in the numbered order: memory first, then each SSTable from newest to oldest. The first version found is the answer."
     >
       <div className="space-y-4">
         <Lane label="Memory">
           <div className="grid gap-2 sm:grid-cols-2">
-            <Box title="Memtable" sub="checked first" tone="accent" />
-            <Box title="Immutable memtable" sub="being flushed" />
+            <Box title="Memtable" sub="1 · checked first" tone="accent" />
+            <Box title="Immutable memtable" sub="2 · being flushed" />
           </div>
         </Lane>
         <Lane label="Disk">

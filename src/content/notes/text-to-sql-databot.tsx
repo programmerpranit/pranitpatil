@@ -15,40 +15,55 @@ import { type Note } from "./types";
 // Facts from github.com/programmerpranit/databot (README, lib/tools.ts,
 // lib/db.ts, app/api/chat/route.ts).
 
+const Down = ({ label }: { label?: string }): JSX.Element => (
+  <p
+    aria-hidden
+    className="flex items-center justify-center gap-2 py-2 font-mono text-[11px] text-secondary"
+  >
+    <span className="text-primary">↓</span>
+    {label}
+  </p>
+);
+
 const Loop = (): JSX.Element => (
-  <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center">
-    <Box title="Question" sub="“Which products sold most last month?”" tone="muted" />
-    <span aria-hidden className="text-center text-primary">
-      <span className="md:hidden">↓</span>
-      <span className="hidden md:inline">→</span>
-    </span>
+  <div>
     <Box
-      title="Model (GPT-4o-mini)"
-      sub="prompt holds the schema, row counts and sample rows"
-      tone="ink"
+      title="Question"
+      sub="“Which products sold most last month?”"
+      tone="muted"
     />
-    <div className="md:col-span-3">
-      <div className="mx-auto my-1 h-px w-full bg-line md:w-2/3" />
-    </div>
-    <Box
-      title="execute_sql"
-      sub="SELECT or WITH only, then run on Postgres"
-      tone="accent"
-    />
-    <span
-      aria-hidden
-      className="text-center font-mono text-[11px] text-secondary"
-    >
-      <span className="text-primary">⇄</span> rows, or the error
-    </span>
-    <Box title="Chart tool" sub="one of 14 chart types, or a table" />
-    <div className="md:col-span-3">
+    <Down />
+    <div className="rounded-lg border border-dashed border-primary p-3 md:p-4">
+      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
+        Agent loop · up to 10 steps
+      </p>
       <Box
-        title="Answer"
-        sub="streamed text with the chart, at most 10 steps in all"
-        tone="muted"
+        title="Model (GPT-4o-mini)"
+        sub="its prompt holds the schema, row counts and sample rows"
+        tone="ink"
+        className="mt-3"
       />
+      <p
+        aria-hidden
+        className="py-2 text-center font-mono text-[11px] text-secondary"
+      >
+        <span className="text-primary">↓</span> calls a tool{"   "}
+        <span className="text-primary">↑</span> gets the result back
+      </p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Box
+          title="execute_sql"
+          sub="checked, then run on Postgres. Returns rows, or the error."
+          tone="accent"
+        />
+        <Box
+          title="Chart tools"
+          sub="14 chart types or a table. Returns a chart config."
+        />
+      </div>
     </div>
+    <Down label="when the model has enough" />
+    <Box title="Answer" sub="streamed text with the chart" tone="muted" />
   </div>
 );
 

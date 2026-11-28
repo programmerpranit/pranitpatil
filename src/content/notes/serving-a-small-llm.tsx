@@ -147,7 +147,7 @@ const Body = (): JSX.Element => (
     </P>
     <Figure
       n={3}
-      caption="Generating the word after “on”: the new token computes its own key and value at each layer and reads all the earlier ones from the cache."
+      caption="The newest token, “the”, computes its own key and value at each layer and reads all the earlier ones from the cache."
     >
       <KvGrid />
     </Figure>
