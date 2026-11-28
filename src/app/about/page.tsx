@@ -84,7 +84,7 @@ const About = (): JSX.Element => {
             Bachelor of Computer Engineering, A.C. Patil College of Engineering
           </h4>
           <p className="text-secondary">
-            Kharghar, Navi Mumbai · 2020 – 2024 · CGPA 7.89
+            Kharghar, Navi Mumbai · 2020 – 2024
           </p>
         </div>
 
