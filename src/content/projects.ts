@@ -181,7 +181,7 @@ export const projects: Project[] = [
     motif: "ids",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     links: [
-      { label: "Live site", href: "https://randomid.app" },
+      { label: "Live site", href: "https://randomid.pranitpatil.com" },
       {
         label: "Repository",
         href: "https://github.com/programmerpranit/randomid",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
       "Every format has its own page that explains how it works and when to use it.",
       "Built for search: per-page metadata, canonical URLs, structured data, a sitemap and robots rules.",
     ],
-    outcome: "Live at randomid.app on Vercel.",
+    outcome: "Live at randomid.pranitpatil.com on Vercel.",
   },
 ];
 
